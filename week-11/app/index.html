@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus · Room availability</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><p>Smart Campus</p><h1>Room availability</h1></header>
+    <section class="room" aria-labelledby="room">
+      <h2 id="room">Study Room A</h2>
+      <p>Demo clock 09:00 · Existing booking 10:00–11:00</p>
+      <form>
+        <div class="times">
+          <label>Start <input id="start" type="time" value="11:00" required></label>
+          <label>End <input id="end" type="time" value="12:00" required></label>
+        </div>
+        <label class="toggle"><input id="blocked" type="checkbox"> Simulate blocked room</label>
+        <button>Check availability</button>
+      </form>
+      <section class="result" aria-live="polite">
+        <h2>Confirmed availability</h2>
+        <p id="status">Check a time to see its availability.</p>
+      </section>
+      <section class="result" aria-labelledby="explanation-heading">
+        <h2 id="explanation-heading">Generated explanation</h2>
+        <label class="toggle"><input id="fail" type="checkbox"> Simulate API failure</label>
+        <button id="explain" type="button" disabled>Explain availability</button>
+        <p id="explanation" role="status"></p>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="src/App.js"></script>
+</body>
+</html>
