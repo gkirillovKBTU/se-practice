@@ -1,0 +1,20 @@
+:root { font: 16px/1.55 system-ui, sans-serif; color: #172c31; background: #e9f2ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 680px); margin: 3rem auto; }
+header { margin-bottom: 1.25rem; }
+header p { color: #245f53; font-weight: 700; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); letter-spacing: -.05em; line-height: 1.1; }
+h1, h2, p { margin: 0 0 .55rem; }
+h2 { font-size: 1.2rem; }
+.room { border: 1px solid #c3d9d2; border-radius: 1rem; background: white; padding: clamp(1rem, 4vw, 2rem); box-shadow: 0 12px 40px #223c3312; }
+.times { display: flex; gap: 1rem; margin: 1.25rem 0 .8rem; }
+.times label { flex: 1; min-width: 0; font-weight: 650; }
+input[type=time] { display: block; width: 100%; padding: .5rem; border-radius: .4rem; border: 1px solid #819d94; font: inherit; }
+.toggle { display: block; margin: .55rem 0; }
+button { background: #215c4d; color: white; border: 0; border-radius: .45rem; padding: .55rem .9rem; font: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.result { margin-top: 1.25rem; border-top: 1px solid #c3d9d2; padding-top: 1rem; }
+#status { font-size: 1.5rem; font-weight: 700; }
+#explanation { margin: .8rem 0 0; }
+#explanation:empty { margin: 0; }
