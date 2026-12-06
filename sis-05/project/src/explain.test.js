@@ -98,3 +98,13 @@ test('V2 F2: only the validated output string is displayed', async () => {
   assert.equal(result.explanation, valid);
   assert.equal(reads, 1);
 });
+
+test('test_R2_signals_cancellation_when_the_adapter_times_out', async () => {
+  let cancelled = false;
+  const result = await explainAvailability(decide(), (_input, signal) => {
+    signal?.addEventListener('abort', () => { cancelled = true; }, { once: true });
+    return new Promise(() => {});
+  }, 10);
+  assert.equal(result.source, 'fallback');
+  assert.equal(cancelled, true);
+});

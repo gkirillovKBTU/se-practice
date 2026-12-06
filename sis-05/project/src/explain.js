@@ -45,12 +45,16 @@ function isValidOutput(candidate, input) {
 export async function explainAvailability(input, adapter = mockAdapter, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const validated = validateInput(input);
   const fallback = { explanation: reasons.get(validated.reasonCode), source: 'fallback' };
+  const controller = new AbortController();
   let timeoutId;
   try {
     const timeout = new Promise((_, reject) => {
-      timeoutId = setTimeout(() => reject(new Error('Explanation timed out')), timeoutMs);
+      timeoutId = setTimeout(() => {
+        reject(new Error('Explanation timed out'));
+        controller.abort();
+      }, timeoutMs);
     });
-    const output = await Promise.race([timeout, adapter({ ...validated })]);
+    const output = await Promise.race([timeout, adapter({ ...validated }, controller.signal)]);
     const explanation = output?.explanation;
     if (isValidOutput(explanation, validated)) return { explanation, source: 'generated' };
     return fallback;
