@@ -7,6 +7,7 @@ export const DEFAULT_TIMEOUT_MS = 500;
 const reasons = new Map([
   ['available', 'The room is available for the requested time.'],
   ['invalid_time', 'The room is unavailable because the requested time range is invalid.'],
+  ['invalid_context', 'The room is unavailable because the schedule data is invalid.'],
   ['past_time', 'The room is unavailable because the requested start must be after the current time.'],
   ['too_long', 'The room is unavailable because the request exceeds the two-hour limit.'],
   ['room_blocked', 'The room is unavailable because it is blocked.'],

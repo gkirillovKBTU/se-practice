@@ -30,3 +30,9 @@ test('Time parsing rejects invalid clock values', () => {
   assert.ok(Number.isNaN(parseTime('09:60')));
   assert.ok(Number.isNaN(parseTime('24:00')));
 });
+
+test('test_R1_rejects_malformed_schedule_context', () => {
+  assert.equal(canBook({ ...request, now: NaN }), false);
+  assert.equal(canBook({ ...request, bookings: [{ start: 660 }] }), false);
+  assert.equal(canBook({ ...request, bookings: undefined }), false);
+});

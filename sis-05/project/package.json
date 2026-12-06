@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "dev": "python3 -m http.server 8000"
+    "dev": "python3 -m http.server 8000",
+    "lint": "node --check src/App.js && node --check src/booking.js && node --check src/explain.js",
+    "build": "npm run lint"
   },
   "devDependencies": {
     "vitest": "5.1.2"
