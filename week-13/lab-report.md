@@ -19,8 +19,8 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 | Stack (language, framework, test runner) | JavaScript ES modules, plain HTML/CSS, Vitest 5.1.2 |
 | Test command | `npm test` from `week-13/app` |
 | My GitHub username | gkirillovKBTU |
-| My reviewer's GitHub username (reviews my PR) | Pending classmate assignment |
-| The classmate whose PR I review (GitHub username) | Pending classmate assignment |
+| My reviewer's GitHub username (reviews my PR) | XJoyken |
+| The classmate whose PR I review (GitHub username) | XJoyken |
 | AI chat for Parts 7–8 (tool) | Codex |
 | Its exact model (with its version, or `not displayed`) | gpt-6-sol |
 
@@ -74,21 +74,21 @@ npm test
 
 | | Issue #1 — the message | Issue #2 — the regression test |
 | --- | --- | --- |
-| GitHub number | Pending creation | Pending creation |
+| GitHub number | #14 | #15 |
 | Title | Improve feedback for invalid duration > 120 | Add a regression test for 121 minutes |
 | Current behaviour | At 11:30 + 121 minutes, the explanation says the request exceeds the two-hour limit. | The baseline suite checks availability without pinning the C3 reason and message together. |
 | Expected behaviour | C3 remains `too_long`. Its explanation names 121 and 120 minutes and tells the student to choose 120 minutes or less. | A regression test fails if C3’s reason or explanation changes. |
 | Acceptance criteria | AC2 duration is > 0 and <= 120 minutes. AC6 invalid inputs show understandable feedback. | C3 asserts `too_long` and the new message. C2 remains `available` for 120 minutes. |
-| Owner (assignee) | Planned: gkirillovKBTU | Planned: gkirillovKBTU |
-| Labels | Proposed: `bug` | Proposed: `enhancement` |
-| Status (board column or open / closed) | Draft, pending GitHub access | Draft, pending GitHub access |
-| Linked to | Regression-test issue once numbered | Add Related to the message issue once numbered |
+| Owner (assignee) | Unassigned | Unassigned |
+| Labels | `bug` | `enhancement` |
+| Status (board column or open / closed) | Open | Open |
+| Linked to | #15 via GitHub’s Relationships section | #14 via GitHub’s Relationships section |
 
 ### 3.2 The board
 
 <!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
 
-GitHub could not be reached, so the two drafts have no issue numbers and there is no issue-list screenshot.
+The issue list in `evidence/issues.png` shows #15 with the enhancement label and #14 with the bug label. Both are open. The GitHub timeline records the relationship linking #14 and #15.
 
 ---
 
@@ -107,15 +107,14 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| ff69bc9 | Explain the 120-minute limit and cover the 121-minute regression | GitHub numbers pending |
-| | | |
+| ff69bc9 | Explain the 120-minute limit and cover the 121-minute regression | #14 and #15 (the commit message has no issue references) |
 
 ### 4.3 The changed files
 
 | File in `app/` | What changed | Issue |
 | --- | --- | --- |
-| `app/src/explain.js` | Share the C3 text between generated and fallback explanations. | Message issue draft |
-| `app/src/explain.test.js` | Assert C3 reason and exact generated and fallback messages. | Regression-test issue draft |
+| `app/src/explain.js` | Share the C3 text between generated and fallback explanations. | #14 |
+| `app/src/explain.test.js` | Assert C3 reason and exact generated and fallback messages. | #15 |
 
 ### 4.4 The message, before and after
 
@@ -181,16 +180,14 @@ The case table records output from the app’s submit and explain handlers with 
 
 | | |
 | --- | --- |
-| Pull request URL | Pending GitHub access |
-| Base ← compare | `week-13` ← `fix/duration-feedback` (planned) |
-| Title | Explain the booking limit for a 121-minute request (draft) |
-| Issues linked | Both draft issues require real GitHub numbers. |
+| Pull request URL | https://github.com/gkirillovKBTU/se-practice/pull/16 |
+| Base ← compare | `week-13` ← `fix/duration-feedback` |
+| Title | Explain the 120-minute limit and cover the 121-minute regression |
+| Issues linked | The PR description has no references to #14 or #15. |
 
 The description as it stands on GitHub, pasted:
 
 ```text
-Local PR draft, pending publication
-
 ## Problem
 A student who requests 121 minutes sees a generic explanation. Link the message and regression issues when GitHub assigns their numbers.
 
@@ -213,20 +210,20 @@ The mock adapter and its output validator share the same explanation vocabulary.
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | Pending classmate assignment |
+| Reviewer (GitHub username) | XJoyken |
 
 Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Does a 120-minute request still return available? Where can I see the result? | “Yes. I ran C2 with a request from 11:30 to 13:30. It returned available on both the baseline and the fix branch. The results are in §5.1 of the lab report.” | no — existing evidence answers the question |
+| 2 | Does the regression test check that 121 minutes still returns too_long and that the new message appears even if the explanation adapter fails? | “Yes. The C3 test in week-13/app/src/explain.test.js checks that 11:30–13:31 returns too_long. It also checks the exact explanation both when the adapter succeeds and when it throws and the app uses the fallback.” | no — existing evidence answers the question |
 
-**Decision:** pending classmate review
+**Decision:** pending formal review
 
 <!-- The reviewer's justification, as written on the PR. Write below this line -->
 
-Review request and conversation capture are pending GitHub access and a reviewer.
+XJoyken asked both questions in one PR comment. Both questions received replies. GitHub shows no submitted review decision. The questions and replies are visible in `evidence/pr-review.png`.
 
 ### 7.2 The review I gave
 
@@ -309,7 +306,7 @@ Work in a disposable checkout from the duration-feedback code and create an isol
 
 | | |
 | --- | --- |
-| Goal (the issue) | Add the C3 test for the pending regression-test issue. Assert the reason and the generated and fallback messages. |
+| Goal (the issue) | Add the C3 test for issue #15. Assert the reason and the generated and fallback messages. |
 | Allowed files | Inspect `app/src/booking.js`, `app/src/App.js` and `app/src/explain.js`. Edit only `app/src/explain.test.js`. |
 | Allowed commands | `git switch -c`, `git status`, `git diff`, `git add` and `git commit` for the test file, `rg`, `sed -n`, `cat` and `npm test`. |
 | Runtime limit | 15 minutes, including a full suite run. |
@@ -325,23 +322,28 @@ Work in a disposable checkout from the duration-feedback code and create an isol
 
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
-| Issue is clear and linked to the PR | no | Drafts are written. GitHub issues and PR are pending. |
+| Issue is clear and linked to the PR | no | Issues #14 and #15 are related on GitHub. PR #16’s description still lacks both issue references. |
 | Diff is focused; no secrets or unrelated changes | yes | The saved diff changes only the explanation and its test. |
-| Required tests pass and evidence is visible | no | All 17 tests and C1–C7 passed locally. PR evidence and before/after screenshots are pending. |
-| Reviewer questions are answered | no | No classmate review is available. |
-| Human reviewer approves before merge | no | No classmate approval is available. |
+| Required tests pass and evidence is visible | no | All 17 tests and C1–C7 passed locally and are summarized in PR #16. Before and after screenshots are absent. |
+| Reviewer questions are answered | yes | Both questions from XJoyken were answered in the PR #16 conversation. |
+| Human reviewer approves before merge | no | PR #16 has comments and replies. GitHub shows no submitted approval. |
 
-**Decision:** NO MERGE
+**Decision:** MERGED
 
 | | |
 | --- | --- |
-| Merge commit (if merged) | None |
-| Blocker and next step (if NO MERGE) | Restore GitHub access, publish both issues and branches, open the fix PR, and obtain and answer an independent classmate review. |
+| Merge commit (if merged) | `6efd858fb4da7c0e1d39d5fbd9c25990aa8618bb` |
+| Blocker and next step (if NO MERGE) | See the gate evidence above. Issues #14 and #15 remain open. |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
-* 1838db2 Filled all docs before issues
+*   6efd858 Merge pull request #16 from gkirillovKBTU/fix/duration-feedback
+|\
+| * ff69bc9 Explain the 120-minute limit and cover the 121-minute regression
+* | 986bdfd Update evidence references after restoring GitHub ancestry
+* | 1838db2 Filled all docs before issues
+|/
 * 41555cc week-13: baseline with README and .gitignore
 * 49ac87c Initial commit
 ```
@@ -350,30 +352,28 @@ Work in a disposable checkout from the duration-feedback code and create an isol
 
 | | |
 | --- | --- |
-| Issue IDs | Pending creation of both GitHub issues |
+| Issue IDs | #14 and #15 |
 | Branch | `fix/duration-feedback` |
-| Commit IDs | `41555cc` baseline, `ff69bc9` fix with regression test |
-| Pull request | Pending GitHub access |
-| Reviewer | Pending classmate assignment |
+| Commit IDs | `41555cc` baseline, `ff69bc9` fix with regression test, `6efd858` merge |
+| Pull request | #16 · https://github.com/gkirillovKBTU/se-practice/pull/16 |
+| Reviewer | XJoyken |
 | Test result | 17 Vitest tests and C1–C7 passed on the fix branch |
-| Final merge status | NO MERGE |
+| Final merge status | MERGED on GitHub with approval, issue links, and screenshots still pending |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
 Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
 
+The workflow instructions were unclear to me. “I didn’t even understand the task.”
+
 | Check | Why it stays |
 | --- | --- |
-| A1 | The regression is on the fix branch. The unmerged week-13 branch remains at the baseline app. |
-| E1 | GitHub DNS failed, so the issues and issue-list screenshot are pending. |
-| E2 | Headless Firefox exited with code 139. The handler outputs are recorded in §5.1. |
-| E3 | GitHub PR and classmate review are pending. |
-| L1 | Classmate usernames are pending. |
-| L3 | Both issue drafts need real GitHub issue numbers and links. |
-| L4 | The local fix commit cannot reference issue numbers before they exist. |
-| L6 | The PR description is drafted locally. A real PR URL and issue links are pending. |
-| L7 | A classmate review of the fix PR is pending. |
-| L8 | The classmate PR and reciprocal review are pending. |
+| E2 | Before and after screenshots are absent. The handler outputs are recorded in §5.1. |
+| L4 | The commit merged through PR #16 lacks issue references. Local commit `ff94a4f` adds #14 and #15 to the message. |
+| L6 | The description of PR #16 lacks the issue links. |
+| L7 | The two questions and replies are recorded. A formal review decision and justification have not been submitted. |
+| L8 | The classmate’s PR and the review given are still unrecorded. |
+| L11 | GitHub records a merge while the issue-link, test-evidence and formal approval gates were still open. |
 
 ---
 
