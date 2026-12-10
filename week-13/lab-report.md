@@ -15,7 +15,7 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 | | |
 | --- | --- |
 | Starting point (`week-12`, `week-11` or `new`) | `week-11` |
-| Baseline commit — Part 1, step 5 | `86b215a` |
+| Baseline commit — Part 1, step 5 | `41555cc` |
 | Stack (language, framework, test runner) | JavaScript ES modules, plain HTML/CSS, Vitest 5.1.2 |
 | Test command | `npm test` from `week-13/app` |
 | My GitHub username | gkirillovKBTU |
@@ -99,7 +99,7 @@ GitHub could not be reached, so the two drafts have no issue numbers and there i
 | | |
 | --- | --- |
 | Branch name | `fix/duration-feedback` |
-| Created from | `week-13` at `86b215a` |
+| Created from | `week-13` at `41555cc` |
 
 ### 4.2 Its commits
 
@@ -107,7 +107,7 @@ One row per commit on the branch. The message is the one you wrote, copied.
 
 | Commit (short hash) | Message | Issue |
 | --- | --- | --- |
-| a4930cc | Explain the 120-minute limit and cover the 121-minute regression | GitHub numbers pending |
+| ff69bc9 | Explain the 120-minute limit and cover the 121-minute regression | GitHub numbers pending |
 | | | |
 
 ### 4.3 The changed files
@@ -341,17 +341,9 @@ Work in a disposable checkout from the duration-feedback code and create an isol
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
-* 86b215a week-13: baseline with README and .gitignore
-* 249e52c week-11: describe timeout and contradiction handling in disclosure
-* 6d9a002 week-11: update declaration with verified Vitest evidence
-* 39ad54a week-11: upgrade Vitest and capture all three test runs
-* 65a8974 week-11: declare and validate submission facts
-* 3eba5b0 week-11: record test evidence and review in the worksheet
-* 9c6fda8 week-11: fix V2 - return the validated output snapshot
-* 65fb0d1 week-11: fix V1 - isolate decision from adapter mutation
-* 8bfb934 week-11: tests E1-E9
-* eba94ce week-11: explain availability with a mock adapter
-* 414a43b week-11: reconstructed baseline from the handout
+* 1838db2 Filled all docs before issues
+* 41555cc week-13: baseline with README and .gitignore
+* 49ac87c Initial commit
 ```
 
 ### 9.4 The evidence trace
@@ -360,7 +352,7 @@ Work in a disposable checkout from the duration-feedback code and create an isol
 | --- | --- |
 | Issue IDs | Pending creation of both GitHub issues |
 | Branch | `fix/duration-feedback` |
-| Commit IDs | `86b215a` baseline, `a4930cc` fix with regression test |
+| Commit IDs | `41555cc` baseline, `ff69bc9` fix with regression test |
 | Pull request | Pending GitHub access |
 | Reviewer | Pending classmate assignment |
 | Test result | 17 Vitest tests and C1–C7 passed on the fix branch |
