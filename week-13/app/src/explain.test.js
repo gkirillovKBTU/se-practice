@@ -98,3 +98,15 @@ test('V2 F2: only the validated output string is displayed', async () => {
   assert.equal(result.explanation, valid);
   assert.equal(reads, 1);
 });
+
+test('C3: 121 minutes is too_long and explains the 120-minute limit', async () => {
+  const input = decide('11:30', '13:31');
+  assert.equal(input.reasonCode, 'too_long');
+  const message = 'You entered 121 minutes. Bookings are limited to 120 minutes. Choose 120 minutes or less.';
+  const generated = await explainAvailability(input);
+  assert.equal(generated.source, 'generated');
+  assert.equal(generated.explanation, `The room is unavailable for 11:30–13:31. ${message}`);
+
+  const fallback = await explainAvailability(input, () => { throw new Error('simulated'); });
+  assert.deepEqual(fallback, { source: 'fallback', explanation: message });
+});

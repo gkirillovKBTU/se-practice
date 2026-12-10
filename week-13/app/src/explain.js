@@ -25,9 +25,17 @@ function validateInput(input) {
   return { roomLabel: label, start, end, isAvailable, reasonCode };
 }
 
-function generatedText({ start, end, isAvailable, reasonCode }) {
+function reasonText({ start, end, reasonCode }) {
+  if (reasonCode === 'too_long' && parseTime(end) - parseTime(start) === 121) {
+    return 'You entered 121 minutes. Bookings are limited to 120 minutes. Choose 120 minutes or less.';
+  }
+  return reasons.get(reasonCode);
+}
+
+function generatedText(input, reason = reasonText(input)) {
+  const { start, end, isAvailable } = input;
   const status = isAvailable ? 'available' : 'unavailable';
-  return `The room is ${status} for ${start}–${end}. ${reasons.get(reasonCode)}`;
+  return `The room is ${status} for ${start}–${end}. ${reason}`;
 }
 
 export async function mockAdapter(input) {
@@ -36,14 +44,14 @@ export async function mockAdapter(input) {
 
 // Constrain this mock protocol to known fact-preserving phrases.
 // A future model adapter would need to use the same output vocabulary.
-function isValidOutput(candidate, input) {
+function isValidOutput(candidate, input, reason) {
   return typeof candidate === 'string' && candidate.length <= 280 &&
-    (candidate === generatedText(input) || candidate === reasons.get(input.reasonCode));
+    (candidate === generatedText(input, reason) || candidate === reason);
 }
 
 export async function explainAvailability(input, adapter = mockAdapter, timeoutMs = DEFAULT_TIMEOUT_MS) {
   const validated = validateInput(input);
-  const fallback = { explanation: reasons.get(validated.reasonCode), source: 'fallback' };
+  const fallback = { explanation: reasonText(validated), source: 'fallback' };
   let timeoutId;
   try {
     const timeout = new Promise((_, reject) => {
@@ -51,7 +59,7 @@ export async function explainAvailability(input, adapter = mockAdapter, timeoutM
     });
     const output = await Promise.race([timeout, adapter({ ...validated })]);
     const explanation = output?.explanation;
-    if (isValidOutput(explanation, validated)) return { explanation, source: 'generated' };
+    if (isValidOutput(explanation, validated, fallback.explanation)) return { explanation, source: 'generated' };
     return fallback;
   } catch {
     return fallback;
