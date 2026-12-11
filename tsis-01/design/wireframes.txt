@@ -1,0 +1,11 @@
+DESKTOP                          MOBILE
++---------------------------+    +-----------------+
+| Voyage       EN RU KZ     |    | Voyage EN RU KZ |
+|      OVERHEAD SHIP        |    |  OVERHEAD SHIP  |
+| [Education / chain]      |    | [Education]     |
+|             [Interests]  |    | [Interests]     |
+| [Hobbies]                |    | [Hobbies]       |
+|             [Achievements & projects]|    | [Achievements & projects]   |
+|             [Plans]      |    | [Plans]         |
+| Port / outcome / contact  |    | Port / contact  |
++---------------------------+    +-----------------+

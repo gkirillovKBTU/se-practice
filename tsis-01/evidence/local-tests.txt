@@ -1,0 +1,28 @@
+
+> test
+> npm run build && node --test --test-isolation=none tests/*.test.mjs
+
+
+> build
+> node build.mjs
+
+✔ a fresh voyage has no enemies (1.469603ms)
+✔ passing unopened stops spawns one enemy per stop, in route order (0.166427ms)
+✔ reviewing a previously skipped stop clears its enemy (0.111601ms)
+✔ the harbor outcome resolves to lost when there are missed stops (0.13229ms)
+✔ completing all six stops resolves to docked (0.123814ms)
+✔ every stop ID is unique and has nonempty title, summary and details in all languages (0.224841ms)
+✔ three locales expose the same keys, including metadata and form validation (0.196316ms)
+✔ Gmail compose includes the recipient, reply email, and Unicode body intact (0.495691ms)
+✔ an empty inbox or a non-Gmail inbox produces no navigation (0.211414ms)
+✔ missing Canvas support returns a safe null renderer (0.347556ms)
+✔ the browser entry uses UTF-8 and serves relative assets (3.496333ms)
+✔ the deployable directory stays below the size limit and excludes development dependencies (1.621377ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26.672962

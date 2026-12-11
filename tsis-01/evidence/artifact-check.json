@@ -1,0 +1,196 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 7,
+    "FAIL": 19,
+    "ERROR": 0
+  },
+  "total": 26,
+  "rows": [
+    {
+      "id": "W1",
+      "title": "site/: an entry page and a README",
+      "verdict": "PASS",
+      "message": "site/index.html, site/README.md"
+    },
+    {
+      "id": "W2",
+      "title": "site/ is clean: no .env, node_modules, nested .git or keys; under 25 MB",
+      "verdict": "PASS",
+      "message": "clean, 0.1 MB"
+    },
+    {
+      "id": "W3",
+      "title": "no student ID or phone number in site/ or in the public URL",
+      "verdict": "PASS",
+      "message": "no student ID or phone number found"
+    },
+    {
+      "id": "W4",
+      "title": "site/: AGENTS.md or an equivalent: scope, commands, conventions, acceptance criteria",
+      "verdict": "FAIL",
+      "message": "site/AGENTS.md does not cover: scope, acceptance criteria"
+    },
+    {
+      "id": "W5",
+      "title": "site/: English and two more languages declared",
+      "verdict": "PASS",
+      "message": "languages: en, kk, ru"
+    },
+    {
+      "id": "W6",
+      "title": "site/: UTF-8, a page title, an alt text on every image",
+      "verdict": "PASS",
+      "message": "UTF-8, a title, every image with alt"
+    },
+    {
+      "id": "D1",
+      "title": "design/: a use-case or sequence and a component or class diagram, as source",
+      "verdict": "PASS",
+      "message": "2 diagram source(s): design/components.puml, design/sequence.puml"
+    },
+    {
+      "id": "D2",
+      "title": "design/: desktop and mobile wireframes",
+      "verdict": "PASS",
+      "message": "desktop and mobile wireframes"
+    },
+    {
+      "id": "E1",
+      "title": "evidence/: launch screenshots, desktop and mobile",
+      "verdict": "FAIL",
+      "message": "no real screenshot evidence/launch-desktop or launch-mobile.png"
+    },
+    {
+      "id": "E2",
+      "title": "evidence/: one screenshot per language",
+      "verdict": "FAIL",
+      "message": "evidence/lang-<code>.png for three languages (found none)"
+    },
+    {
+      "id": "A1",
+      "title": "ai-evidence.md: 6+ complete exchanges covering the six phases",
+      "verdict": "FAIL",
+      "message": "0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review"
+    },
+    {
+      "id": "L1",
+      "title": "report 1: platform (free), assistant, model, stack, languages, hosting",
+      "verdict": "FAIL",
+      "message": "section 1 needs: vibe-coding platform, assistant, exact model, stack, languages, hosting"
+    },
+    {
+      "id": "L2",
+      "title": "report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities",
+      "verdict": "FAIL",
+      "message": "section 2.1: target audience, user goals, scope, constraints, risks, exclusions; 2.2: 0 FR, 8 needed; 2.2: 0 NFR, 6 needed"
+    },
+    {
+      "id": "L3",
+      "title": "report 2.3: 6+ stories; Given / When / Then criteria for each",
+      "verdict": "FAIL",
+      "message": "section 2.3: 0 stories, 6 needed"
+    },
+    {
+      "id": "L4",
+      "title": "report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5",
+      "verdict": "FAIL",
+      "message": "section 2.4: 3+ items with must / should / could and an iteration number, 2+ iterations (found 0 items, 0 iterations); 2.5: the date, the commit hash and what changed for CP1, CP2, CP3, CP4, CP5"
+    },
+    {
+      "id": "L5",
+      "title": "report 3: inventory with sources, details classified, five risks, contact",
+      "verdict": "FAIL",
+      "message": "section 3.1: 5+ items, each with its source and owner and its licence or permission (found 0); 3.2: 5+ details as public / private / omitted, at least one omitted (found 0); 3.3: oversharing, copyright, false claims, bias, account security; 3.4: the contact method and why it is safe (8+ words)"
+    },
+    {
+      "id": "L6",
+      "title": "report 4: sitemap, wireframes, diagrams, architecture, 2+ decisions, reuse",
+      "verdict": "FAIL",
+      "message": "section 4.1: the sitemap (3+ lines); 4.1: the wireframe files; 4.2: the two diagram files"
+    },
+    {
+      "id": "L7",
+      "title": "report 5: the first output's commit, the initial prompt, the clean-up",
+      "verdict": "FAIL",
+      "message": "section 5.1: the commit hash of the first output; 5.1: the exact initial prompt (30+ words); 5.2: unused code, placeholder, fabricated, exposed secrets, unnecessary packages"
+    },
+    {
+      "id": "L8",
+      "title": "report 6: 8+ elements in every language; review and encoding",
+      "verdict": "FAIL",
+      "message": "section 6.1: 0 elements in all three languages, 8 needed; 6.1: no element of kind navigation, button, validation, metadata; 6.2: how i reviewed, how the switch, lang, utf-8"
+    },
+    {
+      "id": "L9",
+      "title": "report 7.1: every acceptance criterion traced to a test and a result",
+      "verdict": "FAIL",
+      "message": "section 7.1: no acceptance criteria in 2.3 to trace"
+    },
+    {
+      "id": "L10",
+      "title": "report 7.2: 12+ executed tests in the nine categories",
+      "verdict": "FAIL",
+      "message": "section 7.2: 0 executed tests (category, steps, expected, observed, PASS / FAIL, environment), 12 needed; no test in: navigation, language switching, responsive layout, links, forms, accessibility, browser compatibility, error handling, deployed-site"
+    },
+    {
+      "id": "L11",
+      "title": "report 7.3-7.4: automated checks with output; a test with another person",
+      "verdict": "FAIL",
+      "message": "section 7.3: an automated check and its real output (2+ lines); 7.4: a test with another person: what they tried, found, and what you corrected"
+    },
+    {
+      "id": "L12",
+      "title": "report 7.5: HTTPS, validation, secrets, authentication, failure, backup",
+      "verdict": "FAIL",
+      "message": "section 7.5: status and evidence for https, input validation, secret handling, authentication, graceful failure, backup"
+    },
+    {
+      "id": "L13",
+      "title": "report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected",
+      "verdict": "FAIL",
+      "message": "section 8.1: requirements, repository map, constraints, relevant files; 8.2: the review prompt (15+ words); 8.3: 3 accepted, 1 corrected, 1 rejected with reasons and evidence (found 0 / 0 / 0)"
+    },
+    {
+      "id": "L14",
+      "title": "report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site",
+      "verdict": "FAIL",
+      "message": "section 9.1: the public URL; 9.1: the final commit hash; 9.1: release tag, launch date, hosting limitations, known limitations; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile"
+    },
+    {
+      "id": "L15",
+      "title": "report 10: the reflection, 400-600 words",
+      "verdict": "FAIL",
+      "message": "section 10: 0 words, the task asks for 400-600"
+    }
+  ],
+  "measured": {
+    "url": null,
+    "final_commit": null,
+    "release_tag": null,
+    "site_files": 18,
+    "instruction_file": "site/AGENTS.md",
+    "languages": [
+      "en",
+      "kk",
+      "ru"
+    ],
+    "diagrams": [
+      "design/components.puml",
+      "design/sequence.puml"
+    ],
+    "language_screenshots": [],
+    "exchanges": 0,
+    "functional_requirements": 0,
+    "nonfunctional_requirements": 0,
+    "user_stories": 0,
+    "acceptance_criteria": 0,
+    "ac_ids": [],
+    "tests": 0,
+    "tests_passed": 0,
+    "suggestions_accepted": 0,
+    "suggestions_corrected": 0,
+    "suggestions_rejected": 0,
+    "reflection_words": 0
+  }
+}

@@ -1,0 +1,40 @@
+
+> test
+> npm run build && node --test --test-isolation=none tests/*.test.mjs
+
+
+> build
+> node build.mjs
+
+✔ a fresh voyage has no enemies (1.2873ms)
+✔ passing unopened stops spawns one enemy per stop, in route order (0.124838ms)
+✔ reviewing a previously skipped stop clears its enemy (0.090397ms)
+✔ the harbor outcome resolves to lost when there are missed stops (0.114247ms)
+✔ completing all six stops resolves to docked (0.101895ms)
+✔ every stop ID is unique and has nonempty title, summary and details in all languages (0.189535ms)
+✔ three locales expose the same keys, including metadata and form validation (0.185963ms)
+✔ each locale has the same three project ideas with a title and description (0.124545ms)
+✔ Gmail compose includes the recipient, reply email, and Unicode body intact (0.36404ms)
+✔ an empty inbox or a non-Gmail inbox produces no navigation (0.178775ms)
+✔ missing Canvas support returns a safe null renderer (0.169732ms)
+✔ the browser entry uses UTF-8 and serves relative assets (2.597557ms)
+✔ the deployable directory stays below the size limit and excludes development dependencies (0.636211ms)
+✔ ship easing converges without overshoot and is stable across frame rates (0.113365ms)
+✔ projectile travels from the ship to the chain with a continuous arc (0.119475ms)
+✔ the scene renders ship, shot overlay, sinking and a cleared effect layer (3.145853ms)
+✔ pursuers steer into the bend behind the lead vessel (1.034972ms)
+✔ clearing one pursuer lets it peel away while the follower retains its course (1.017945ms)
+✔ skipping education alone shows a wreck encounter and still permits docking (0.130766ms)
+✔ the six encounters settle into their own courses and the gunship stays put (2.367356ms)
+✔ every active encounter fires at the main ship before its encounter ends (1.348409ms)
+✔ pursuing hulls stay west of the painted shore through a fast scroll (2.706121ms)
+✔ ship hulls pass between the left and right stop islands (0.242631ms)
+✔ all stop cards and project subsections have balanced containers (1.170258ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.909693

@@ -1,0 +1,120 @@
+{
+  "ok": false,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 13,
+    "ERROR": 0
+  },
+  "total": 14,
+  "rows": [
+    {
+      "id": "D1",
+      "title": "schema and assignment",
+      "verdict": "PASS",
+      "message": "schema 1, assignment tsis-01"
+    },
+    {
+      "id": "D2",
+      "title": "student.name and student.group",
+      "verdict": "FAIL",
+      "message": "empty: student.name, student.group"
+    },
+    {
+      "id": "D3",
+      "title": "student.student_id",
+      "verdict": "FAIL",
+      "message": "student.student_id is empty"
+    },
+    {
+      "id": "D4",
+      "title": "student.github",
+      "verdict": "FAIL",
+      "message": "student.github is empty"
+    },
+    {
+      "id": "D5",
+      "title": "assistant.tool",
+      "verdict": "FAIL",
+      "message": "assistant.tool is empty"
+    },
+    {
+      "id": "D6",
+      "title": "assistant.model is an exact model name or not displayed",
+      "verdict": "FAIL",
+      "message": "assistant.model is empty"
+    },
+    {
+      "id": "D7",
+      "title": "site: HTTPS URL, final commit, tag, launch date, languages, authentication",
+      "verdict": "FAIL",
+      "message": "site.url must be the https:// address; site.final_commit must be a commit hash; site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026; site.languages must list en and two more, e.g. [kk, ru, en]; site.authentication must be none or implemented"
+    },
+    {
+      "id": "D8",
+      "title": "checker numbers add up",
+      "verdict": "FAIL",
+      "message": "checker.pass / fail / error must all be whole numbers"
+    },
+    {
+      "id": "D9",
+      "title": "checker numbers match a run made now",
+      "verdict": "FAIL",
+      "message": "nothing to compare"
+    },
+    {
+      "id": "D10",
+      "title": "checker.commit",
+      "verdict": "FAIL",
+      "message": "checker.commit must be the hash from git rev-parse --short HEAD, got ''"
+    },
+    {
+      "id": "D11",
+      "title": "known_fails lists exactly what still fails",
+      "verdict": "FAIL",
+      "message": "known_fails lists [], the checker fails ['A1', 'E1', 'E2', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15', 'W4']"
+    },
+    {
+      "id": "D12",
+      "title": "counts match report.md and ai-evidence.md",
+      "verdict": "FAIL",
+      "message": "counts.functional_requirements must be a whole number; counts.nonfunctional_requirements must be a whole number; counts.user_stories must be a whole number; counts.acceptance_criteria must be a whole number; counts.tests must be a whole number; counts.tests_passed must be a whole number; counts.exchanges must be a whole number"
+    },
+    {
+      "id": "D13",
+      "title": "review_findings: three, each naming what it is about",
+      "verdict": "FAIL",
+      "message": "review_findings needs 3 or more lines, each naming a requirement, a story, a criterion, a test or a file (found 0, 0 too thin)"
+    },
+    {
+      "id": "D14",
+      "title": "honesty block answered",
+      "verdict": "FAIL",
+      "message": "must be yes or no: free_plans_only, content_truthful, no_private_data_published, permissions_obtained, translations_reviewed, runs_unedited, ai_usage_disclosed"
+    }
+  ],
+  "declared": {
+    "student_id": "",
+    "github": "",
+    "group": "",
+    "tool": "",
+    "model": "",
+    "project": null,
+    "commit": "",
+    "checker": {
+      "pass": null,
+      "fail": null,
+      "error": null
+    },
+    "known_fails": [],
+    "counts": {
+      "functional_requirements": "",
+      "nonfunctional_requirements": "",
+      "user_stories": "",
+      "acceptance_criteria": "",
+      "tests": "",
+      "tests_passed": "",
+      "exchanges": ""
+    },
+    "findings": []
+  }
+}
