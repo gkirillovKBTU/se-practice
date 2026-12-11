@@ -9,7 +9,7 @@ const remaining = document.querySelector('#remaining');
 function showResult() {
   const result = checkOrder(() => stock.value, () => quantity.value);
   status.textContent = result.status;
-  remaining.textContent = result.remaining || '';
+  remaining.textContent = result.remaining ?? '';
 }
 
 form.addEventListener('submit', (event) => {
