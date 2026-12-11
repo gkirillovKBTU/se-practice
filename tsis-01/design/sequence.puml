@@ -1,0 +1,15 @@
+@startuml
+actor Visitor
+participant Portfolio
+participant Voyage
+participant Scene
+Visitor -> Portfolio: Scroll past stop
+Portfolio -> Voyage: Advance route
+Voyage -> Scene: Show skipped stops as enemies
+Visitor -> Portfolio: Activate chain
+Portfolio -> Voyage: Review stop
+Portfolio --> Visitor: Expand details
+Visitor -> Portfolio: Reach port
+Portfolio -> Voyage: Resolve outcome
+Voyage --> Portfolio: Docked or lost
+@enduml

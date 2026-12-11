@@ -1,0 +1,7 @@
+@startuml
+[Entry page] --> [Portfolio UI]
+[Portfolio UI] --> [Locale dictionary]
+[Portfolio UI] --> [Voyage state]
+[Portfolio UI] --> [Canvas scene]
+[Portfolio UI] --> [Gmail compose]
+@enduml

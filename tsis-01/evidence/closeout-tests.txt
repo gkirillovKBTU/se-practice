@@ -1,0 +1,42 @@
+
+> test
+> npm run build && node --test --test-isolation=none tests/*.test.mjs
+
+
+> build
+> node build.mjs
+
+✔ a fresh voyage has no enemies (1.353982ms)
+✔ passing unopened stops spawns their enemies in route order (0.130727ms)
+✔ the combined achievements and projects island controls both ship encounters (0.151179ms)
+✔ reviewing a previously skipped stop clears its enemy (0.100665ms)
+✔ the harbor outcome resolves to lost when there are missed stops (0.097382ms)
+✔ completing all five stops resolves to docked (0.135ms)
+✔ every stop ID is unique and has nonempty title, summary and details in all languages (0.208069ms)
+✔ three locales expose the same keys, including metadata and form validation (0.15386ms)
+✔ each locale has the same three projects with a title and description (0.152527ms)
+✔ Gmail compose includes the recipient, reply email, and Unicode body intact (0.44691ms)
+✔ an empty inbox or a non-Gmail inbox produces no navigation (0.129848ms)
+✔ missing Canvas support returns a safe null renderer (0.16425ms)
+✔ the browser entry uses UTF-8 and serves relative assets (2.692215ms)
+✔ the deployable directory stays below the size limit and excludes development dependencies (0.664584ms)
+✔ ship easing converges without overshoot and is stable across frame rates (0.109825ms)
+✔ projectile travels from the ship to the chain with a continuous arc (0.128112ms)
+✔ the scene renders ship, shot overlay, sinking and a cleared effect layer (3.246007ms)
+✔ pursuers steer into the bend behind the lead vessel (0.972073ms)
+✔ clearing one pursuer lets it peel away while the follower retains its course (0.671573ms)
+✔ skipping education alone shows a wreck encounter and still permits docking (0.109588ms)
+✔ the six encounters settle into their own courses and the gunship stays put (2.275851ms)
+✔ every active encounter fires at the main ship before its encounter ends (1.021338ms)
+✔ pursuing hulls stay west of the painted shore through a fast scroll (2.552038ms)
+✔ ship hulls pass between the left and right stop islands (0.254538ms)
+✔ all stop cards and project subsections have balanced containers (0.89825ms)
+✔ ocean landmarks appear within the opening desktop and mobile viewport (0.451747ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.995361

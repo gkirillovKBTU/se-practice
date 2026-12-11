@@ -1,0 +1,38 @@
+
+> test
+> npm run build && node --test --test-isolation=none tests/*.test.mjs
+
+
+> build
+> node build.mjs
+
+✔ a fresh voyage has no enemies (1.530287ms)
+✔ passing unopened stops spawns one enemy per stop, in route order (0.140515ms)
+✔ reviewing a previously skipped stop clears its enemy (0.104803ms)
+✔ the harbor outcome resolves to lost when there are missed stops (0.106071ms)
+✔ completing all six stops resolves to docked (0.134137ms)
+✔ every stop ID is unique and has nonempty title, summary and details in all languages (0.231974ms)
+✔ three locales expose the same keys, including metadata and form validation (0.185214ms)
+✔ each locale has the same three project ideas with a title and description (0.11674ms)
+✔ Gmail compose includes the recipient, reply email, and Unicode body intact (0.479437ms)
+✔ an empty inbox or a non-Gmail inbox produces no navigation (0.257546ms)
+✔ missing Canvas support returns a safe null renderer (0.289582ms)
+✔ the browser entry uses UTF-8 and serves relative assets (3.563139ms)
+✔ the deployable directory stays below the size limit and excludes development dependencies (1.065118ms)
+✔ ship easing converges without overshoot and is stable across frame rates (0.231656ms)
+✔ projectile travels from the ship to the chain with a continuous arc (0.244929ms)
+✔ the scene renders ship, shot overlay, sinking and a cleared effect layer (4.090131ms)
+✔ pursuers steer into the bend behind the lead vessel (1.221506ms)
+✔ clearing one pursuer lets it peel away while the follower retains its course (0.704971ms)
+✔ skipping education alone shows a wreck encounter and still permits docking (0.205052ms)
+✔ the six encounters settle into their own courses and the gunship stays put (2.975428ms)
+✔ every active encounter fires at the main ship before its encounter ends (1.42117ms)
+✔ pursuing hulls stay west of the painted shore through a fast scroll (3.566654ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.37457

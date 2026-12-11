@@ -1,0 +1,33 @@
+
+> test
+> npm run build && node --test --test-isolation=none tests/*.test.mjs
+
+
+> build
+> node build.mjs
+
+✔ a fresh voyage has no enemies (1.664678ms)
+✔ passing unopened stops spawns one enemy per stop, in route order (0.148967ms)
+✔ reviewing a previously skipped stop clears its enemy (0.174243ms)
+✔ the harbor outcome resolves to lost when there are missed stops (0.564028ms)
+✔ completing all six stops resolves to docked (0.143811ms)
+✔ every stop ID is unique and has nonempty title, summary and details in all languages (0.250119ms)
+✔ three locales expose the same keys, including metadata and form validation (0.218984ms)
+✔ Gmail compose includes the recipient, reply email, and Unicode body intact (0.486258ms)
+✔ an empty inbox or a non-Gmail inbox produces no navigation (0.180374ms)
+✔ missing Canvas support returns a safe null renderer (0.293983ms)
+✔ the browser entry uses UTF-8 and serves relative assets (4.096123ms)
+✔ the deployable directory stays below the size limit and excludes development dependencies (1.195168ms)
+✔ ship easing converges without overshoot and is stable across frame rates (0.32431ms)
+✔ projectile travels from the ship to the chain with a continuous arc (0.265187ms)
+✔ the scene renders ship, shot overlay, sinking and a cleared effect layer (5.781585ms)
+✔ pursuers steer into the bend behind the lead vessel (0.987959ms)
+✔ clearing one pursuer lets it peel away while the others retain their slots (0.720577ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41.882892
